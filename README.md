@@ -4,7 +4,7 @@ Static site. No build step, no dependencies, no external requests (fonts are sel
 `index.html` is the entry point. Upload the **contents of this folder** to the root of your host.
 
 ## Page structure
-Hero, Who this is for, Online coaching (what you get + $130/month), Results, About, How it works, FAQ, Final CTA. Then a minimal footer.
+Hero, Who this is for, What you get, Results & client experiences, About, How it works, Pricing (1, 3 or 6 months, all paid upfront), FAQ, Final CTA. Then a minimal footer.
 
 ## Folder
 | Path | What it is |
@@ -14,6 +14,7 @@ Hero, Who this is for, Online coaching (what you get + $130/month), Results, Abo
 | `js/main.js` | **`LINKS` block at the top holds every link, including the Tally application URL** |
 | `fonts/` | Archivo and Hanken Grotesk (latin, woff2) with their SIL OFL licences |
 | `images/` | Labelled **placeholder photos** plus `og.jpg`. Overwrite each with your real photo, same filename. `images/README.txt` lists every slot and crop |
+| `videos/` | Four client feedback videos (`client-0N.mp4`, 720x1280, web-compressed) with `client-0N-poster.jpg` thumbnails taken from the videos. They load only when played |
 | `images/brand/` | MELEGYNATION logos. In use: `melegynation-symbol.webp` (header), `melegynation-wordmark.webp` (footer). `source/` keeps all four original logo files (symbol, wordmark, symbol + name, full stacked) |
 | `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-*.png`, `site.webmanifest` | Icons (symbol only) |
 | `robots.txt`, `404.html`, `_headers` | Hosting files (`_headers` is read automatically by Netlify and Cloudflare Pages) |

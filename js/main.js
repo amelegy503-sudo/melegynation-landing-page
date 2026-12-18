@@ -86,6 +86,15 @@ const LINKS = {
     e.preventDefault();
   }, { passive: false });
 
+  /* ---------- client videos: big play button, only one video plays at a time ---------- */
+  const vids = $$(".vcard video");
+  vids.forEach(v => {
+    const card = v.closest(".vcard");
+    $(".vcard__play", card).addEventListener("click", () => { const p = v.play(); if (p) p.catch(() => {}); });
+    v.addEventListener("play",  () => { card.classList.add("is-playing"); vids.forEach(o => { if (o !== v) o.pause(); }); });
+    v.addEventListener("pause", () => card.classList.remove("is-playing"));
+  });
+
   /* ---------- sticky CTA (mobile): after the hero, hidden at the final CTA ---------- */
   const sticky = $("#sticky");
   let pastHero = false, atForm = false;
