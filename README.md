@@ -14,7 +14,8 @@ Hero, Who this is for, Online coaching (what you get + $130/month), Results, Abo
 | `js/main.js` | **`LINKS` block at the top holds every link, including the Tally application URL** |
 | `fonts/` | Archivo and Hanken Grotesk (latin, woff2) with their SIL OFL licences |
 | `images/` | Labelled **placeholder photos** plus `og.jpg`. Overwrite each with your real photo, same filename. `images/README.txt` lists every slot and crop |
-| `favicon.*`, `apple-touch-icon.png`, `icon-*.png`, `site.webmanifest` | Icons |
+| `images/brand/` | MELEGYNATION logos. In use: `melegynation-symbol.webp` (header), `melegynation-wordmark.webp` (footer). `source/` keeps all four original logo files (symbol, wordmark, symbol + name, full stacked) |
+| `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-*.png`, `site.webmanifest` | Icons (symbol only) |
 | `robots.txt`, `404.html`, `_headers` | Hosting files (`_headers` is read automatically by Netlify and Cloudflare Pages) |
 
 ## Deploy
