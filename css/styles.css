@@ -196,7 +196,7 @@ button{cursor:pointer}
 .plan__desc{color:#d3d5d7;font-size:.98rem}
 .plan .btn{margin-top:auto}
 .plan__desc{margin-bottom:12px}
-.plan--rec{background:#1b1d1f;border:1.5px solid var(--accent)}
+.plan--best{background:#1b1d1f;border:1.5px solid var(--accent)}
 .same{margin-top:clamp(48px,7vw,88px);padding-top:clamp(32px,5vw,56px);border-top:1px solid var(--line-d);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:start}
 .same h3{font-size:clamp(1.5rem,2.6vw,2.2rem);font-stretch:108%}
 .same p{margin-top:14px;color:var(--muted-d);max-width:44ch}
@@ -253,14 +253,9 @@ button{cursor:pointer}
   .burger{display:block;position:relative;z-index:2}
   .brand{position:relative;z-index:2}
   html.menu-open,html.menu-open body{overflow:hidden}
-  .hero{min-height:0;grid-template-columns:minmax(0,30fr) minmax(0,70fr);row-gap:18px;align-content:start;padding:calc(var(--nav-h) + 24px) 0 36px}
-  .hero__copy{display:contents}
-  .hero__eyebrow,.hero h1,.hero__sub,.hero .btn-row{grid-column:1 / -1;margin-inline:var(--pad)}
-  .hero__facts{grid-column:1;grid-row:5;align-self:end;margin-left:var(--pad);display:flex;flex-direction:column;gap:14px;border-top:0;padding:0 8px 0 0;font-size:.74rem;line-height:1.35}
-  .hero__facts li,.hero__facts li:last-child{border:0;border-top:1px solid var(--line-d);margin:0;padding:10px 0 0}
-  .hero__media{grid-column:2;grid-row:5;position:static;margin-top:8px}
-  .hero__media .photo{position:static;aspect-ratio:auto}
-  .hero__media .photo img{position:static;display:block;width:100%;height:auto;object-fit:initial}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero__copy{padding:calc(var(--nav-h) + 36px) var(--pad) 36px;gap:24px}
+  .hero__media{aspect-ratio:4/5}
   .hero h1{font-size:clamp(2.6rem,9vw,4.2rem)}
   .inc,.about,.faq,.cta,.same,.who{grid-template-columns:1fr}
   .plans{grid-template-columns:1fr;max-width:600px}
@@ -278,6 +273,9 @@ button{cursor:pointer}
 /* ---------- Phone ---------- */
 @media (max-width:620px){
   body{font-size:1rem}
+  .hero__copy{gap:20px}
+  .hero__facts{grid-template-columns:1fr;gap:12px}
+  .hero__facts li{border:0;margin:0;padding:0}
   .btn-row .btn{width:100%}
   .proof-grid,.same ul,.cx__list,.how__foot{grid-template-columns:1fr}
   .proof-grid--2{gap:44px}
@@ -295,7 +293,7 @@ button{cursor:pointer}
   .shots .photo{flex:0 0 62%;scroll-snap-align:start}
   .vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-right:calc(var(--pad) * -1);padding-right:var(--pad);scrollbar-width:none}
   .vids::-webkit-scrollbar{display:none}
-  .vids .vcard{flex:0 0 80%;scroll-snap-align:start}
+  .vids .vcard{flex:0 0 74%;scroll-snap-align:start}
   .ba figcaption{font-size:.78rem}
 }
 
