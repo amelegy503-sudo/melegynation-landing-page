@@ -31,13 +31,12 @@ The Tally-to-Calendly redirect is set up inside Tally, not on this site. The Tal
 
 ## Links (js/main.js, `LINKS`)
 - Set: `application` (Tally), `instagramPersonal`, `instagramPage`, `email`.
-- Still to add: `whatsapp` (`https://wa.me/<number>`, or just the number with country code) and `calendly`. Until `calendly` is set, the hero's second button reads "See How It Works"; once set it becomes "Book a Call".
-- Footer and About links that aren't set yet (WhatsApp) are inert until you add them.
+- Still to add: `calendly` (optional). Until `calendly` is set, the hero's second button reads "See How It Works"; once set it becomes "Book a Call".
 
 ## Must do before going live
 1. **Results** (real proof only): overwrite `client-01/02-before/after.jpg` and `screenshot-01..03.jpg`. Get written permission first.
 2. **Photos**: replace `hero.jpg`, `about.jpg`, `athletic.jpg`, `coaching.jpg` and update each `alt` in `index.html`.
-3. **Links**: add `whatsapp` and `calendly`.
+3. **Links**: add `calendly`.
 4. **Domain tags** in the `<head>`: uncomment `canonical`, `og:url`, `og:image` and replace `[SITE_URL]`. After launch add a `Sitemap:` line to `robots.txt`.
 5. **Privacy**: personal data is collected by Tally, not this site. Set your privacy details in Tally. If you add analytics or cookies later, add a privacy policy.
 6. **Terms**: the page doesn't state a minimum term, cancellation policy or payment methods. Add them only if you want them shown.
