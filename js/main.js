@@ -6,7 +6,6 @@
 const LINKS = {
   application:       "https://tally.so/r/Y5LRRN", // Tally application form. Tally redirects to Calendly after submission
   calendly:          "[CALENDLY_URL]",           // full Calendly URL, opens in a new tab
-  whatsapp:          "[WHATSAPP_URL]",           // https://wa.me/<number>  (a bare number with country code also works)
   instagramPersonal: "https://www.instagram.com/melegyy",
   instagramPage:     "https://www.instagram.com/melegynation/",
   email:             "amelegy503@gmail.com"
@@ -26,7 +25,6 @@ const LINKS = {
       v = v.replace(/^mailto:/i, "");
       return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "mailto:" + v : null;
     }
-    if (key === "whatsapp" && /^\+?[\d\s().-]{7,}$/.test(v)) return "https://wa.me/" + v.replace(/\D/g, "");
     if (!/^https?:\/\//i.test(v)) {
       if (/^[\w-]+(\.[\w-]+)+(\/|$)/.test(v)) v = "https://" + v; else return null;
     }
@@ -95,13 +93,18 @@ const LINKS = {
     v.addEventListener("pause", () => card.classList.remove("is-playing"));
   });
 
-  /* ---------- sticky CTA (mobile): after the hero, hidden at the final CTA ---------- */
+  /* ---------- sticky CTA (mobile): after the hero, hidden at the final CTA and footer ---------- */
   const sticky = $("#sticky");
   let pastHero = false, atForm = false;
   const upd = () => sticky.classList.toggle("is-on", pastHero && !atForm);
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; upd(); }).observe($(".hero"));
-    const io = new IntersectionObserver(es => { atForm = es.some(e => e.isIntersecting); upd(); }, { threshold: 0.05 });
+    const seen = new Set();   /* which of the final CTA / footer are on screen right now */
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+      atForm = seen.size > 0; upd();
+    }, { threshold: 0.05 });
     io.observe($("#final-cta"));
+    io.observe($(".foot"));
   }
 })();
