@@ -84,6 +84,17 @@ const LINKS = {
     e.preventDefault();
   }, { passive: false });
 
+  /* ---------- scroll reveal: elements fade up as they enter the viewport (skipped for reduced motion) ---------- */
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const sel = ".h2,.lead,.who__list li,.cx > li,.steps li,.how__foot,.plan,.same,.ba,.shots .photo,.vcard,.results__sub,.about__media,.faq details,.cta__side";
+    const rv = new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); o.unobserve(e.target); } }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    $$(sel).forEach(el => {
+      const sibs = [...el.parentElement.children].filter(c => c.matches(sel));
+      el.style.setProperty("--i", Math.min(sibs.indexOf(el), 5));
+      el.classList.add("rv"); rv.observe(el);
+    });
+  }
+
   /* ---------- client videos: big play button, only one video plays at a time ---------- */
   const vids = $$(".vcard video");
   vids.forEach(v => {
