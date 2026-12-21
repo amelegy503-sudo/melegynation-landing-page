@@ -170,7 +170,7 @@ html{scroll-behavior:smooth}
 .skip:focus{left:12px}
 img,video{max-width:100%}
 .pm-brand{gap:12px}
-.pm-brandword{display:block;height:15px;width:auto}
+.pm-brandword{display:block;height:clamp(20px,6vw,28px);width:auto}
 @keyframes pm-brandword{from{opacity:0;translate:-10px 0}}
 @supports (animation-timeline: scroll()) {
 .pm-brandword{animation:pm-brandword linear both;animation-timeline:scroll(nearest block);animation-range:0px 240px}
@@ -374,3 +374,22 @@ img,video{max-width:100%}
 .s193{display:none;z-index:90}
 .s194{padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:rgba(10,10,10,.8);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border-top:1px solid rgba(255,255,255,.1)}
 .s195{position:relative;overflow:clip;display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:999px;font-family:var(--fd);font-stretch:108%;font-weight:700;text-decoration:none;min-height:52px;padding:0 30px;font-size:1rem;background:#9CC4DE;color:#0A0A0A;border:1.5px solid transparent;display:flex;width:100%}
+
+/* ---------- 12 · Photo frames: natural 4:5 portrait, never cropped ---------- */
+.pm-hero-frame .pm-hero-img{aspect-ratio:4 / 5!important;object-position:50% 20%}
+.pm-hero-row .pm-hero-media{flex:1 1 420px;max-width:560px}
+@media (min-width:1100px){.pm-hero-row .pm-hero-media{margin-left:auto}}
+#coaching .pm-coach-media .pm-img{aspect-ratio:4 / 5!important;object-position:50% 50%}
+#coaching .pm-coach-media{max-width:520px}
+@media (min-width:961px){
+#coaching > .s24{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:clamp(36px,5vw,80px);align-items:start}
+#coaching > .s24 > .pm-head{grid-column:1 / -1}
+#coaching .pm-coach-media{grid-column:1;grid-row:2;max-width:none;margin:0;position:sticky;top:104px}
+#coaching .pm-stagger{grid-column:2;grid-row:2;grid-template-columns:1fr}
+}
+img[src$="images/athletic.jpg"]{aspect-ratio:4 / 5}
+.pm-frame:has(> img[src$="images/athletic.jpg"]){max-width:560px}
+
+/* ---------- 13 · Footer wordmark centred ---------- */
+footer.pm-foot .pm-foot-row{flex-direction:column;align-items:center!important;justify-content:center;gap:28px}
+footer.pm-foot .pm-foot-row nav{justify-content:center}
