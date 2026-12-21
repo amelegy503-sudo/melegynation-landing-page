@@ -40,3 +40,8 @@ The Tally-to-Calendly redirect is set up inside Tally, not on this site. The Tal
 4. **Domain tags** in the `<head>`: uncomment `canonical`, `og:url`, `og:image` and replace `[SITE_URL]`. After launch add a `Sitemap:` line to `robots.txt`.
 5. **Privacy**: personal data is collected by Tally, not this site. Set your privacy details in Tally. If you add analytics or cookies later, add a privacy policy.
 6. **Terms**: the page doesn't state a minimum term, cancellation policy or payment methods. Add them only if you want them shown.
+
+## Premium design (current)
+- `index.html` and `css/styles.css` were rebuilt from the approved "Premium, Responsive" design. Sections 1 to 10 of the stylesheet are the design system (tokens, motion, responsive rules). Section 11 holds one generated class per element (`.s1`, `.s2`...), compiled from the design so the site works with the strict `style-src 'self'` header.
+- Scroll reveals, the marquee (pauses on hover), the sticky Apply bar, the FAQ and the header wordmark are all CSS-only. `js/main.js` only closes the mobile menu and drives the video play buttons.
+- Hero, coaching and athletic photos sit in landscape frames on desktop (16:9, 21:9, 3:2) and are cropped with `object-fit: cover`. Use landscape photos for those three, or ask for the frame ratio to be changed.
