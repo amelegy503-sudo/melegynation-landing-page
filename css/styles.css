@@ -390,6 +390,27 @@ img,video{max-width:100%}
 img[src$="images/athletic.jpg"]{aspect-ratio:4 / 5}
 .pm-frame:has(> img[src$="images/athletic.jpg"]){max-width:560px}
 
+/* ---------- 14 · Hero: balanced columns on desktop + restrained photo effects ---------- */
+@media (min-width:961px){.pm-hero-row{align-items:center}.pm-hero-copy{padding-bottom:38px}}
+@media (min-width:1100px){
+.pm-hero-row .pm-hero-media{max-width:500px}
+.pm-hero-copy{gap:clamp(36px,3.4vw,52px)}
+.pm-hero-copy > p{font-size:clamp(1.35rem,1.85vw,1.75rem)}
+.pm-hero-copy .pm-btn{min-height:64px;padding:0 38px;font-size:1.1rem}
+.pm-hero-copy ul{padding-top:30px;font-size:.95rem}
+.pm-hero-copy ul b{font-size:clamp(1.4rem,1.9vw,1.85rem);margin-bottom:6px}
+}
+@media (prefers-reduced-motion: no-preference){
+.pm-hero-frame{z-index:1}
+.pm-hero-media > p{position:relative;z-index:1}
+.pm-hero-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.14) 50%,transparent 62%);transform:translateX(-130%);animation:pm-sheen 1.5s cubic-bezier(.4,0,.2,1) 1.9s both}
+@keyframes pm-sheen{to{transform:translateX(130%)}}
+.pm-hero-media::before{content:"";position:absolute;inset:-3% -5%;z-index:0;background:radial-gradient(closest-side,rgba(156,196,222,.34),transparent);filter:blur(36px);pointer-events:none;animation:pm-glow 7s ease-in-out 2s infinite alternate}
+@keyframes pm-glow{from{opacity:.3}to{opacity:.8}}
+.pm-hero-frame .pm-hero-img{transition:scale 1.4s cubic-bezier(.16,1,.3,1)}
+.pm-hero-frame:hover .pm-hero-img{scale:1.04}
+}
+
 /* ---------- 13 · Footer wordmark centred ---------- */
 footer.pm-foot .pm-foot-row{flex-direction:column;align-items:center!important;justify-content:center;gap:28px}
 footer.pm-foot .pm-foot-row nav{justify-content:center}
