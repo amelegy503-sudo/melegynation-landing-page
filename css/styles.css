@@ -434,3 +434,5 @@ footer.pm-foot .pm-foot-row nav{justify-content:center}
 .pm-scrollrow.pm-shots.s89{flex-wrap:nowrap;justify-content:flex-start;max-width:none}
 .pm-scrollrow.pm-shots>.s90{flex:0 0 90%;padding:4px}
 }
+@media (min-width:961px){.pm-results.s82{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:621px) and (max-width:960px){.pm-results.s82>.s83:last-child{grid-column:1 / -1;justify-self:center;width:calc(50% - clamp(16px,2vw,28px) / 2)}}
