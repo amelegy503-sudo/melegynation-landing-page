@@ -414,3 +414,23 @@ img[src$="images/athletic.jpg"]{aspect-ratio:4 / 5}
 /* ---------- 13 · Footer wordmark centred ---------- */
 footer.pm-foot .pm-foot-row{flex-direction:column;align-items:center!important;justify-content:center;gap:28px}
 footer.pm-foot .pm-foot-row nav{justify-content:center}
+
+/* ---------- 15 · Social proof: client results, coach's own, 5 feedback images ---------- */
+.pm-results.s82{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pm-results>.pm-wide{grid-column:1 / -1;min-width:0}
+.pm-angles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.pm-results .s86,.pm-own .s86{height:auto;aspect-ratio:2 / 3}
+.pm-own{max-width:600px;margin:clamp(40px,5vw,72px) auto 0}
+.pm-shots.s89{display:flex;flex-wrap:wrap;justify-content:center;max-width:1180px}
+.pm-shots>.s90{display:block;flex:0 1 calc((100% - 2 * clamp(12px,2vw,28px)) / 3)}
+.pm-shots .s91{height:auto}
+@media (max-width:960px){
+.pm-angles{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px}
+.pm-angles>*{scroll-snap-align:start}
+}
+@media (max-width:620px){
+.pm-results.s82{grid-template-columns:minmax(0,1fr)}
+.pm-angles{grid-auto-columns:92%}
+.pm-scrollrow.pm-shots.s89{flex-wrap:nowrap;justify-content:flex-start;max-width:none}
+.pm-scrollrow.pm-shots>.s90{flex:0 0 90%;padding:4px}
+}
